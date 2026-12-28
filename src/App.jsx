@@ -16,6 +16,9 @@ import AboutPage from './pages/AboutPage';
 import GalleryPage from './pages/GalleryPage';
 import JournalPage from './pages/JournalPage';
 import JournalArticlePage from './pages/JournalArticlePage';
+import ReservationPage from './pages/ReservationPage';
+import ContactPage from './pages/ContactPage';
+import LegalPage from './pages/LegalPage';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -51,6 +54,15 @@ export default function App() {
             <Route path="/gallery" element={<GalleryPage />} />
             <Route path="/journal" element={<JournalPage />} />
             <Route path="/journal/:slug" element={<JournalArticlePage />} />
+            <Route path="/reservation" element={<ReservationPage onNotify={showToast} />} />
+            <Route
+              path="/contact"
+              element={
+                <ContactPage onOpenReview={() => setReviewOpen(true)} onNotify={showToast} />
+              }
+            />
+            <Route path="/privacy-policy" element={<LegalPage type="privacy" />} />
+            <Route path="/terms-and-conditions" element={<LegalPage type="terms" />} />
             <Route path="*" element={<HomePage onOpenReview={() => setReviewOpen(true)} />} />
           </Routes>
         </main>
