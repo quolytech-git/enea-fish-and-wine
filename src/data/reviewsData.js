@@ -4,6 +4,9 @@ export const reviewsData = [
     name: 'Elena Kola',
     rating: 5,
     source: 'Google Review',
+    tag: 'fish-counter',
+    tagLabelEn: 'Fresh Fish Counter',
+    tagLabelSq: 'Banaku i Peshkut',
     dateEn: 'November 2026 · Local Guide',
     dateSq: 'Nëntor 2026 · Udhërrëfyes Lokal',
     quoteEn:
@@ -16,6 +19,9 @@ export const reviewsData = [
     name: 'Marco Bellini',
     rating: 5,
     source: 'Google Review',
+    tag: 'pasta-prawns',
+    tagLabelEn: 'Prawns & Linguine',
+    tagLabelSq: 'Karkaleca & Linguine',
     dateEn: 'October 2026 · Dinner Guest',
     dateSq: 'Tetor 2026 · Darkë',
     quoteEn:
@@ -28,6 +34,9 @@ export const reviewsData = [
     name: 'Sophie Laurent',
     rating: 5,
     source: 'Google Review',
+    tag: 'wine-atmosphere',
+    tagLabelEn: 'Wine & Atmosphere',
+    tagLabelSq: 'Verë & Atmosferë',
     dateEn: 'October 2026 · Traveler',
     dateSq: 'Tetor 2026 · Udhëtare',
     quoteEn:
@@ -40,6 +49,9 @@ export const reviewsData = [
     name: 'Dritan Hoxha',
     rating: 5,
     source: 'Google Review',
+    tag: 'fish-counter',
+    tagLabelEn: 'Fresh Fish Counter',
+    tagLabelSq: 'Banaku i Peshkut',
     dateEn: 'September 2026 · Regular Guest',
     dateSq: 'Shtator 2026 · Klient i Rregullt',
     quoteEn:
@@ -52,6 +64,9 @@ export const reviewsData = [
     name: 'Hannah Lindqvist',
     rating: 5,
     source: 'Google Review',
+    tag: 'pasta-prawns',
+    tagLabelEn: 'Prawns & Linguine',
+    tagLabelSq: 'Karkaleca & Linguine',
     dateEn: 'September 2026 · Dinner Guest',
     dateSq: 'Shtator 2026 · Darkë',
     quoteEn:
@@ -64,6 +79,9 @@ export const reviewsData = [
     name: 'Bledi Meta',
     rating: 5,
     source: 'Google Review',
+    tag: 'wine-atmosphere',
+    tagLabelEn: 'Wine & Atmosphere',
+    tagLabelSq: 'Verë & Atmosferë',
     dateEn: 'August 2026 · Celebration Dinner',
     dateSq: 'Gusht 2026 · Darkë Festive',
     quoteEn:
@@ -71,4 +89,12 @@ export const reviewsData = [
     quoteSq:
       'Ndriçim i qetë, banak i pastër kristal dhe kantinë vere në temperaturën ideale. Vendi ynë i preferuar në Rrugën Fadil Deliu.',
   },
+];
+
+export const RATING_BREAKDOWN = [
+  { stars: 5, pct: 93, count: 138 },
+  { stars: 4, pct: 5, count: 8 },
+  { stars: 3, pct: 2, count: 2 },
+  { stars: 2, pct: 0, count: 0 },
+  { stars: 1, pct: 0, count: 0 },
 ];
