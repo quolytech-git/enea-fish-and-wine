@@ -8,30 +8,32 @@ export default function LoadingScreen({ onComplete }) {
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
-    const start = performance.now();
-    const duration = 1550;
-    let rafId;
+    const duration = 1450;
+    const stepMs = 30;
+    let elapsed = 0;
 
-    const tick = (now) => {
-      const elapsed = now - start;
+    const timer = setInterval(() => {
+      elapsed += stepMs;
       const pct = Math.min(100, Math.round((elapsed / duration) * 100));
       setProgress(pct);
-      if (pct < 100) {
-        rafId = requestAnimationFrame(tick);
-      } else {
+      if (pct >= 100) {
+        clearInterval(timer);
         setTimeout(() => {
           setVisible(false);
-        }, 220);
+          setTimeout(() => {
+            onComplete?.();
+          }, 820);
+        }, 180);
       }
-    };
+    }, stepMs);
 
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
+    return () => clearInterval(timer);
   }, []);
 
   const handleSkip = () => {
     setProgress(100);
     setVisible(false);
+    setTimeout(() => onComplete?.(), 500);
   };
 
   return (
@@ -136,7 +138,7 @@ export default function LoadingScreen({ onComplete }) {
             </motion.div>
 
             {/* Masked Brand Reveal */}
-            <div style={{ overflow: 'hidden' }}>
+            <div style={{ overflow: 'hidden', width: '100%' }}>
               <motion.div
                 initial={{ y: '100%', opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
@@ -144,14 +146,16 @@ export default function LoadingScreen({ onComplete }) {
               >
                 <div
                   style={{
-                    fontSize: '42px',
-                    lineHeight: 1.05,
+                    fontSize: 'clamp(28px, 8vw, 42px)',
+                    lineHeight: 1.08,
                     letterSpacing: '-0.03em',
                     color: '#f3efe6',
+                    textAlign: 'center',
+                    whiteSpace: 'normal',
                   }}
                 >
                   Enea&apos;s{' '}
-                  <span className="serif-accent" style={{ fontSize: '46px' }}>
+                  <span className="serif-accent" style={{ fontSize: 'clamp(30px, 8.6vw, 46px)' }}>
                     Fish &amp; Wine
                   </span>
                 </div>
@@ -163,7 +167,13 @@ export default function LoadingScreen({ onComplete }) {
               animate={{ opacity: 1 }}
               transition={{ delay: 0.25 }}
               className="eyebrow"
-              style={{ color: 'rgba(243, 239, 230, 0.56)' }}
+              style={{
+                color: 'rgba(243, 239, 230, 0.56)',
+                fontSize: 'clamp(10px, 2.8vw, 12px)',
+                lineHeight: 1.5,
+                textAlign: 'center',
+                maxWidth: '100%',
+              }}
             >
               {t.loader.subtitle}
             </motion.p>
