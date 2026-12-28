@@ -10,6 +10,8 @@ import GoogleReviewModal from './components/GoogleReviewModal';
 import GoogleReviewReminder from './components/GoogleReviewReminder';
 import AmbientToast from './components/AmbientToast';
 import HomePage from './pages/HomePage';
+import MenuPage from './pages/MenuPage';
+import WineCellarPage from './pages/WineCellarPage';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -39,6 +41,8 @@ export default function App() {
         <main>
           <Routes>
             <Route path="/" element={<HomePage onOpenReview={() => setReviewOpen(true)} />} />
+            <Route path="/menu" element={<MenuPage onOpenReview={() => setReviewOpen(true)} />} />
+            <Route path="/wine-cellar" element={<WineCellarPage />} />
             <Route path="*" element={<HomePage onOpenReview={() => setReviewOpen(true)} />} />
           </Routes>
         </main>
