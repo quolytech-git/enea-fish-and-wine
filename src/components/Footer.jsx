@@ -3,6 +3,7 @@ import { ArrowUpRight, Instagram, MapPin, Phone, Star, Mail } from 'lucide-react
 import { useLanguage } from '../context/LanguageContext';
 import { BUSINESS_INFO } from '../data/translations';
 import BrandMark from './BrandMark';
+import GoogleBadgeIcon from './GoogleBadgeIcon';
 import './Footer.css';
 
 export default function Footer({ onOpenReview }) {
@@ -65,9 +66,16 @@ export default function Footer({ onOpenReview }) {
               type="button"
               onClick={onOpenReview}
               className="btn btn-secondary btn-sm"
-              style={{ marginTop: '4px', padding: '9px 16px', fontSize: '13px' }}
+              style={{
+                marginTop: '4px',
+                padding: '9px 16px',
+                fontSize: '13px',
+                borderColor: 'rgba(251, 191, 36, 0.4)',
+                backgroundColor: 'rgba(251, 191, 36, 0.08)',
+              }}
             >
-              <Star size={14} fill="#8fa876" color="#8fa876" />
+              <GoogleBadgeIcon size={14} />
+              <Star size={14} fill="#fbbf24" color="#fbbf24" />
               <span>{t.footer.reviewLink}</span>
             </button>
           </div>
@@ -83,6 +91,9 @@ export default function Footer({ onOpenReview }) {
             </Link>
             <Link to="/menu" className="enea-footer-link">
               {t.nav.menu}
+            </Link>
+            <Link to="/reviews" className="enea-footer-link">
+              {t.nav.reviews}
             </Link>
             <Link to="/journal" className="enea-footer-link">
               {t.nav.journal}

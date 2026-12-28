@@ -5,6 +5,7 @@ import { Star, ArrowUpRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { BUSINESS_INFO } from '../data/translations';
 import BrandMark from './BrandMark';
+import GoogleBadgeIcon from './GoogleBadgeIcon';
 import './Navbar.css';
 
 export default function Navbar({ onOpenReview }) {
@@ -27,6 +28,7 @@ export default function Navbar({ onOpenReview }) {
     { to: '/', label: t.nav.home },
     { to: '/menu', label: t.nav.menu },
     { to: '/wine-cellar', label: t.nav.wine },
+    { to: '/reviews', label: t.nav.reviews },
     { to: '/about', label: t.nav.about },
     { to: '/gallery', label: t.nav.gallery },
     { to: '/journal', label: t.nav.journal },
@@ -103,8 +105,9 @@ export default function Navbar({ onOpenReview }) {
             className="enea-review-nav-btn"
             title={t.nav.leaveReview}
           >
-            <Star size={14} fill="#8fa876" color="#8fa876" />
-            <span className="enea-review-nav-label">4.9★</span>
+            <GoogleBadgeIcon size={14} />
+            <Star size={13} fill="#fbbf24" color="#fbbf24" />
+            <span className="enea-review-nav-label">4.9</span>
           </button>
 
           <Link to="/reservation" className="btn btn-primary btn-sm">
@@ -136,9 +139,10 @@ export default function Navbar({ onOpenReview }) {
             onClick={onOpenReview}
             className="enea-review-nav-btn"
             aria-label={t.nav.leaveReview}
-            style={{ padding: '9px 11px' }}
+            style={{ padding: '8px 10px' }}
           >
-            <Star size={14} fill="#8fa876" color="#8fa876" />
+            <GoogleBadgeIcon size={13} />
+            <Star size={13} fill="#fbbf24" color="#fbbf24" />
           </button>
 
           <button

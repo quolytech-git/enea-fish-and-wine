@@ -20,15 +20,16 @@ import { journalArticles } from '../data/journalData';
 import Reveal from '../components/Reveal';
 import DishModal from '../components/DishModal';
 import SmartImage from '../components/SmartImage';
+import GoogleBadgeIcon from '../components/GoogleBadgeIcon';
 import './HomePage.css';
 
-export default function HomePage({ onOpenReview }) {
+export default function HomePage({ onOpenReview, customReviews = [] }) {
   const { lang, t } = useLanguage();
   const [selectedDish, setSelectedDish] = useState(null);
 
   const signatureDishes = menuItems.filter((item) => item.featured).slice(0, 4);
   const chefSelections = menuItems.filter((item) => item.chefSelection).slice(0, 4);
-  const topReviews = reviewsData.slice(0, 3);
+  const topReviews = [...customReviews, ...reviewsData].slice(0, 3);
   const latestJournal = journalArticles.slice(0, 3);
   const highlightIcons = [Fish, Flame, Wine];
 
@@ -95,9 +96,16 @@ export default function HomePage({ onOpenReview }) {
               <button
                 type="button"
                 onClick={onOpenReview}
-                className="btn btn-sage btn-lg"
-                style={{ gap: '6px' }}
+                className="btn btn-lg"
+                style={{
+                  gap: '8px',
+                  background: 'linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%)',
+                  color: '#0b0c0a',
+                  fontWeight: 600,
+                  boxShadow: '0 10px 28px rgba(251, 191, 36, 0.25)',
+                }}
               >
+                <GoogleBadgeIcon size={16} />
                 <Star size={15} fill="#0b0c0a" color="#0b0c0a" />
                 <span>{t.home.ctaRateUs}</span>
               </button>
@@ -382,53 +390,125 @@ export default function HomePage({ onOpenReview }) {
         </div>
       </section>
 
-      {/* 7. GOOGLE GUEST REVIEWS HUB */}
+      {/* 7. GOOGLE GUEST REVIEWS SPOTLIGHT */}
       <section className="section-void">
         <div className="container-main">
-          <Reveal style={{ textAlign: 'center', maxWidth: '680px', margin: '0 auto 48px' }}>
-            <div className="eyebrow eyebrow--accent">{t.home.reviewsEyebrow}</div>
-            <h2 className="h2-display" style={{ marginTop: '14px' }}>
-              {t.home.reviewsTitle}
-            </h2>
-            <p className="body-md" style={{ marginTop: '14px' }}>
-              {t.home.reviewsSub}
-            </p>
-
+          <Reveal>
             <div
               style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '12px',
-                flexWrap: 'wrap',
-                marginTop: '24px',
+                borderRadius: '32px',
+                background:
+                  'radial-gradient(circle at 50% 0%, rgba(251,191,36,0.14) 0%, rgba(143,168,118,0.08) 45%, #0f110e 90%)',
+                border: '1px solid rgba(251, 191, 36, 0.3)',
+                boxShadow: '0 24px 70px rgba(0, 0, 0, 0.5), 0 0 50px rgba(251, 191, 36, 0.08)',
+                padding: '44px 32px',
+                textAlign: 'center',
+                marginBottom: '32px',
               }}
             >
-              <button type="button" onClick={onOpenReview} className="btn btn-primary btn-lg">
-                <Star size={15} fill="#0b0c0a" color="#0b0c0a" />
-                <span>{t.home.writeReviewBtn}</span>
-              </button>
-              <a
-                href={BUSINESS_INFO.googleReviewsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-secondary btn-lg"
+              <div
+                className="pill-badge"
+                style={{
+                  margin: '0 auto',
+                  borderColor: 'rgba(251, 191, 36, 0.38)',
+                  backgroundColor: 'rgba(251, 191, 36, 0.1)',
+                }}
               >
-                <span>{t.home.viewGoogleReviewsBtn}</span>
-                <ExternalLink size={15} />
-              </a>
+                <GoogleBadgeIcon size={15} />
+                <span style={{ color: '#fbbf24', fontWeight: 600 }}>{t.home.reviewsEyebrow}</span>
+              </div>
+
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '12px',
+                  marginTop: '18px',
+                  flexWrap: 'wrap',
+                }}
+              >
+                <span className="serif-italic" style={{ fontSize: '52px', lineHeight: 1, color: '#fbbf24' }}>
+                  4.9
+                </span>
+                <div style={{ textAlign: 'left' }}>
+                  <div style={{ display: 'flex', gap: '4px' }}>
+                    {[1, 2, 3, 4, 5].map((s) => (
+                      <Star key={s} size={17} fill="#fbbf24" color="#fbbf24" />
+                    ))}
+                  </div>
+                  <div style={{ fontSize: '12px', color: 'var(--text-secondary)', marginTop: '4px' }}>
+                    {t.home.reviewSpotlightLabel} · {BUSINESS_INFO.googleReviewsCount + customReviews.length}+ reviews
+                  </div>
+                </div>
+              </div>
+
+              <h2 className="h2-display" style={{ marginTop: '14px', maxWidth: '700px', marginLeft: 'auto', marginRight: 'auto' }}>
+                {t.home.reviewsTitle}
+              </h2>
+              <p className="body-md" style={{ marginTop: '12px', maxWidth: '600px', marginLeft: 'auto', marginRight: 'auto' }}>
+                {t.home.reviewsSub}
+              </p>
+
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '12px',
+                  flexWrap: 'wrap',
+                  marginTop: '26px',
+                }}
+              >
+                <button
+                  type="button"
+                  onClick={onOpenReview}
+                  className="btn btn-lg"
+                  style={{
+                    background: 'linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%)',
+                    color: '#0b0c0a',
+                    fontWeight: 600,
+                    boxShadow: '0 12px 30px rgba(251, 191, 36, 0.25)',
+                  }}
+                >
+                  <Star size={15} fill="#0b0c0a" color="#0b0c0a" />
+                  <span>{t.home.writeReviewBtn}</span>
+                </button>
+                <Link to="/reviews" className="btn btn-primary btn-lg">
+                  <span>{t.home.allReviewsPageBtn}</span>
+                  <ArrowUpRight size={15} />
+                </Link>
+                <a
+                  href={BUSINESS_INFO.googleReviewsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-secondary btn-lg"
+                >
+                  <GoogleBadgeIcon size={15} />
+                  <span>{t.home.viewGoogleReviewsBtn}</span>
+                  <ExternalLink size={14} />
+                </a>
+              </div>
             </div>
           </Reveal>
 
           <div className="grid-3">
             {topReviews.map((rev, idx) => (
               <Reveal key={rev.id} delay={0.08 * idx}>
-                <div className="card-surface home-review-card">
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-                    <div style={{ display: 'flex', gap: '4px' }}>
-                      {Array.from({ length: rev.rating }).map((_, s) => (
-                        <Star key={s} size={15} fill="#8fa876" color="#8fa876" />
-                      ))}
+                <div
+                  className="card-surface home-review-card"
+                  style={{
+                    borderColor: rev.isCustom ? 'rgba(251, 191, 36, 0.4)' : 'rgba(243, 239, 230, 0.1)',
+                  }}
+                >
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                      <div style={{ display: 'flex', gap: '4px' }}>
+                        {Array.from({ length: rev.rating }).map((_, s) => (
+                          <Star key={s} size={15} fill="#fbbf24" color="#fbbf24" />
+                        ))}
+                      </div>
+                      <GoogleBadgeIcon size={15} />
                     </div>
                     <p className="body-md" style={{ color: '#f3efe6' }}>
                       “{lang === 'sq' ? rev.quoteSq : rev.quoteEn}”
