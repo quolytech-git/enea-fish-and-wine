@@ -19,6 +19,7 @@ import JournalArticlePage from './pages/JournalArticlePage';
 import ReservationPage from './pages/ReservationPage';
 import ContactPage from './pages/ContactPage';
 import LegalPage from './pages/LegalPage';
+import ReviewsPage from './pages/ReviewsPage';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -28,10 +29,32 @@ function ScrollToTop() {
   return null;
 }
 
+const CUSTOM_REVIEWS_KEY = 'enea_custom_guest_reviews';
+
 export default function App() {
   const [loaded, setLoaded] = useState(false);
   const [reviewOpen, setReviewOpen] = useState(false);
   const [toast, setToast] = useState('');
+  const [customReviews, setCustomReviews] = useState(() => {
+    try {
+      const saved = localStorage.getItem(CUSTOM_REVIEWS_KEY);
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  const handleAddCustomReview = (newReview) => {
+    setCustomReviews((prev) => {
+      const next = [newReview, ...prev].slice(0, 12);
+      try {
+        localStorage.setItem(CUSTOM_REVIEWS_KEY, JSON.stringify(next));
+      } catch {
+        // ignore storage limits
+      }
+      return next;
+    });
+  };
 
   const showToast = (msg) => {
     setToast(msg);
@@ -47,9 +70,10 @@ export default function App() {
         <Navbar onOpenReview={() => setReviewOpen(true)} />
         <main>
           <Routes>
-            <Route path="/" element={<HomePage onOpenReview={() => setReviewOpen(true)} />} />
+            <Route path="/" element={<HomePage onOpenReview={() => setReviewOpen(true)} customReviews={customReviews} />} />
             <Route path="/menu" element={<MenuPage onOpenReview={() => setReviewOpen(true)} />} />
             <Route path="/wine-cellar" element={<WineCellarPage />} />
+            <Route path="/reviews" element={<ReviewsPage customReviews={customReviews} onOpenReview={() => setReviewOpen(true)} />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/gallery" element={<GalleryPage />} />
             <Route path="/journal" element={<JournalPage />} />
@@ -71,6 +95,7 @@ export default function App() {
           isOpen={reviewOpen}
           onClose={() => setReviewOpen(false)}
           onNotify={showToast}
+          onSaveReview={handleAddCustomReview}
         />
         <GoogleReviewReminder ready={loaded} onOpenModal={() => setReviewOpen(true)} />
         <BackToTop />
