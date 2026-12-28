@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { BrowserRouter } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { LanguageProvider } from './context/LanguageContext';
 import LoadingScreen from './components/LoadingScreen';
 import ScrollProgress from './components/ScrollProgress';
@@ -9,6 +9,15 @@ import Footer from './components/Footer';
 import GoogleReviewModal from './components/GoogleReviewModal';
 import GoogleReviewReminder from './components/GoogleReviewReminder';
 import AmbientToast from './components/AmbientToast';
+import HomePage from './pages/HomePage';
+
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [pathname]);
+  return null;
+}
 
 export default function App() {
   const [loaded, setLoaded] = useState(false);
@@ -23,21 +32,15 @@ export default function App() {
   return (
     <LanguageProvider>
       <BrowserRouter>
+        <ScrollToTop />
         <ScrollProgress />
         {!loaded && <LoadingScreen onComplete={() => setLoaded(true)} />}
         <Navbar onOpenReview={() => setReviewOpen(true)} />
-        <main
-          style={{
-            backgroundColor: '#070807',
-            color: '#f3efe6',
-            minHeight: '60vh',
-            paddingTop: '110px',
-            paddingLeft: '40px',
-            paddingRight: '40px',
-          }}
-        >
-          <h1>Enea&apos;s Fish &amp; Wine</h1>
-          <p>Fresh Mediterranean Seafood &amp; Wine Cellar · Tirana</p>
+        <main>
+          <Routes>
+            <Route path="/" element={<HomePage onOpenReview={() => setReviewOpen(true)} />} />
+            <Route path="*" element={<HomePage onOpenReview={() => setReviewOpen(true)} />} />
+          </Routes>
         </main>
         <Footer onOpenReview={() => setReviewOpen(true)} />
         <GoogleReviewModal
