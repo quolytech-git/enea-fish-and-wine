@@ -5,6 +5,7 @@ import LoadingScreen from './components/LoadingScreen';
 import ScrollProgress from './components/ScrollProgress';
 import BackToTop from './components/BackToTop';
 import Navbar from './components/Navbar';
+import Footer from './components/Footer';
 
 export default function App() {
   const [loaded, setLoaded] = useState(false);
@@ -19,7 +20,7 @@ export default function App() {
           style={{
             backgroundColor: '#070807',
             color: '#f3efe6',
-            minHeight: '100vh',
+            minHeight: '60vh',
             paddingTop: '110px',
             paddingLeft: '40px',
             paddingRight: '40px',
@@ -28,6 +29,7 @@ export default function App() {
           <h1>Enea&apos;s Fish &amp; Wine</h1>
           <p>Fresh Mediterranean Seafood &amp; Wine Cellar · Tirana</p>
         </main>
+        <Footer onOpenReview={() => {}} />
         <BackToTop />
       </BrowserRouter>
     </LanguageProvider>

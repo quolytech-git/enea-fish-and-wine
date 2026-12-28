@@ -1,0 +1,171 @@
+.enea-footer {
+  width: 100%;
+  background-color: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
+  padding: 96px 40px 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.enea-footer-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+
+.enea-footer-cols {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  width: 100%;
+}
+
+.enea-footer-brand-col {
+  flex: 1.6 1 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.enea-footer-col {
+  flex: 1 1 155px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.enea-footer-heading {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.enea-footer-link {
+  font-size: 14px;
+  color: var(--text-secondary);
+  transition: color 0.25s ease, transform 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.enea-footer-link:hover {
+  color: var(--text-primary);
+  transform: translateX(2px);
+}
+
+.enea-social-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 6px;
+}
+
+.enea-social-circle {
+  width: 42px;
+  height: 42px;
+  border-radius: 100px;
+  background-color: rgba(243, 239, 230, 0.05);
+  border: 1px solid rgba(243, 239, 230, 0.1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease, color 0.25s ease;
+  cursor: pointer;
+}
+
+.enea-social-circle:hover {
+  border-color: var(--accent);
+  background-color: rgba(143, 168, 118, 0.16);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.enea-footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.enea-quolytech-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 100px;
+  background-color: rgba(243, 239, 230, 0.04);
+  border: 1px solid rgba(243, 239, 230, 0.12);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 500;
+  transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+}
+
+.enea-quolytech-pill:hover {
+  border-color: var(--accent);
+  background-color: rgba(143, 168, 118, 0.12);
+  transform: translateY(-1px);
+}
+
+.enea-big-wordmark-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  overflow: hidden;
+  padding-top: 8px;
+  user-select: none;
+  pointer-events: none;
+}
+
+.enea-big-wordmark {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(76px, 16.5vw, 224px);
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+  text-align: center;
+  color: rgba(143, 168, 118, 0.55);
+  white-space: nowrap;
+}
+
+.enea-wordmark-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 62%;
+  background: linear-gradient(180deg, rgba(15, 17, 14, 0) 0%, #0f110e 92%);
+  pointer-events: none;
+}
+
+@media (max-width: 809px) {
+  .enea-footer {
+    padding: 72px 20px 0;
+  }
+  .enea-footer-inner {
+    gap: 42px;
+  }
+  .enea-footer-cols {
+    gap: 32px;
+  }
+  .enea-footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
