@@ -23,9 +23,20 @@ export default function GoogleReviewReminder({ ready, onOpenModal }) {
 
     const timer = setTimeout(() => {
       setVisible(true);
-    }, 6500);
+    }, 9000);
 
-    return () => clearTimeout(timer);
+    const onScroll = () => {
+      if (window.scrollY > 360) {
+        setVisible(true);
+        window.removeEventListener('scroll', onScroll);
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('scroll', onScroll);
+    };
   }, [ready]);
 
   const handleSnooze = () => {

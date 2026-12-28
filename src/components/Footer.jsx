@@ -144,8 +144,6 @@ export default function Footer({ onOpenReview }) {
             </Link>
           </div>
 
-          <span>{t.footer.copyright}</span>
-
           <a
             href={BUSINESS_INFO.quolytechUrl}
             target="_blank"
@@ -161,6 +159,8 @@ export default function Footer({ onOpenReview }) {
             </span>
             <ArrowUpRight size={13} color="#8fa876" />
           </a>
+
+          <span>{t.footer.copyright}</span>
         </div>
 
         {/* Giant Clipped Gastronova-Style Wordmark */}
