@@ -12,6 +12,10 @@ import AmbientToast from './components/AmbientToast';
 import HomePage from './pages/HomePage';
 import MenuPage from './pages/MenuPage';
 import WineCellarPage from './pages/WineCellarPage';
+import AboutPage from './pages/AboutPage';
+import GalleryPage from './pages/GalleryPage';
+import JournalPage from './pages/JournalPage';
+import JournalArticlePage from './pages/JournalArticlePage';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -43,6 +47,10 @@ export default function App() {
             <Route path="/" element={<HomePage onOpenReview={() => setReviewOpen(true)} />} />
             <Route path="/menu" element={<MenuPage onOpenReview={() => setReviewOpen(true)} />} />
             <Route path="/wine-cellar" element={<WineCellarPage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/gallery" element={<GalleryPage />} />
+            <Route path="/journal" element={<JournalPage />} />
+            <Route path="/journal/:slug" element={<JournalArticlePage />} />
             <Route path="*" element={<HomePage onOpenReview={() => setReviewOpen(true)} />} />
           </Routes>
         </main>
