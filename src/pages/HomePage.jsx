@@ -19,6 +19,7 @@ import { reviewsData } from '../data/reviewsData';
 import { journalArticles } from '../data/journalData';
 import Reveal from '../components/Reveal';
 import DishModal from '../components/DishModal';
+import SmartImage from '../components/SmartImage';
 import './HomePage.css';
 
 export default function HomePage({ onOpenReview }) {
@@ -46,6 +47,9 @@ export default function HomePage({ onOpenReview }) {
             src={media.heroTable}
             alt="Enea's Fish & Wine candlelit seafood table"
             className="home-hero-bg"
+            loading="eager"
+            decoding="sync"
+            fetchPriority="high"
             initial={{ scale: 1.09 }}
             animate={{ scale: 1.02 }}
             transition={{ duration: 1.8, ease: [0.22, 1, 0.36, 1] }}
@@ -146,9 +150,10 @@ export default function HomePage({ onOpenReview }) {
 
           <Reveal delay={0.08}>
             <div className="home-image-band">
-              <img
+              <SmartImage
                 src={media.fishCounter}
                 alt="Fresh morning Adriatic seafood ice display at Enea's Fish & Wine"
+                priority
               />
             </div>
           </Reveal>
@@ -196,7 +201,7 @@ export default function HomePage({ onOpenReview }) {
                   onKeyDown={(e) => e.key === 'Enter' && setSelectedDish(dish)}
                 >
                   <div className="home-dish-thumb">
-                    <img
+                    <SmartImage
                       src={dish.image}
                       alt={lang === 'sq' ? dish.nameSq : dish.nameEn}
                     />
@@ -243,6 +248,8 @@ export default function HomePage({ onOpenReview }) {
               src={media.wineCellar}
               alt="Enea's Fish & Wine candlelit wine cellar"
               className="home-feature-panel-bg"
+              loading="lazy"
+              decoding="async"
             />
             <div className="home-feature-panel-overlay" />
 
@@ -294,7 +301,7 @@ export default function HomePage({ onOpenReview }) {
               </Link>
 
               <div className="home-chef-photo">
-                <img src={media.chefPlating} alt="Chef plating wild Adriatic fillets" />
+                <SmartImage src={media.chefPlating} alt="Chef plating wild Adriatic fillets" />
               </div>
             </Reveal>
 
@@ -309,7 +316,7 @@ export default function HomePage({ onOpenReview }) {
                     onKeyDown={(e) => e.key === 'Enter' && setSelectedDish(dish)}
                   >
                     <div className="home-menu-row-thumb">
-                      <img
+                      <SmartImage
                         src={dish.image}
                         alt={lang === 'sq' ? dish.nameSq : dish.nameEn}
                       />
@@ -347,7 +354,7 @@ export default function HomePage({ onOpenReview }) {
             {atmosphereCards.map((card, idx) => (
               <Reveal key={card.label} delay={0.08 * idx}>
                 <Link to="/gallery" className="home-gallery-card">
-                  <img src={card.image} alt={card.label} />
+                  <SmartImage src={card.image} alt={card.label} />
                   <div className="home-gallery-shade" />
                   <div className="home-gallery-caption">
                     <span className="sage-dot" />
@@ -475,7 +482,7 @@ export default function HomePage({ onOpenReview }) {
               <Reveal key={article.slug} delay={0.08 * idx}>
                 <Link to={`/journal/${article.slug}`} className="card-surface home-article-card">
                   <div className="home-article-thumb">
-                    <img
+                    <SmartImage
                       src={article.image}
                       alt={lang === 'sq' ? article.titleSq : article.titleEn}
                     />
@@ -527,6 +534,8 @@ export default function HomePage({ onOpenReview }) {
               src={media.diningRoom}
               alt="Candlelit dining room at Enea's Fish & Wine"
               className="home-feature-panel-bg"
+              loading="lazy"
+              decoding="async"
             />
             <div className="home-feature-panel-overlay" />
 

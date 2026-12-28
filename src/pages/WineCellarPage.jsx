@@ -5,6 +5,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { media } from '../data/media';
 import { getWines } from '../data/wineData';
 import Reveal from '../components/Reveal';
+import SmartImage from '../components/SmartImage';
 
 export default function WineCellarPage() {
   const { lang, t } = useLanguage();
@@ -108,7 +109,7 @@ export default function WineCellarPage() {
               <Reveal key={wine.id} delay={0.06 * idx}>
                 <article className="card-surface" style={{ padding: '14px', display: 'flex', flexDirection: 'column', height: '100%' }}>
                   <div style={{ height: '210px', borderRadius: '18px', overflow: 'hidden', position: 'relative' }}>
-                    <img src={wine.image} alt={wine.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                    <SmartImage src={wine.image} alt={wine.name} />
                     <div className="pill-badge" style={{ position: 'absolute', top: '12px', left: '12px', backgroundColor: 'rgba(7,8,7,0.72)' }}>
                       <MapPin size={12} color="#8fa876" />
                       <span>{lang === 'sq' ? wine.regionSq : wine.regionEn}</span>

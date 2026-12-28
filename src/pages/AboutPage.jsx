@@ -3,6 +3,7 @@ import { Anchor, Compass, Fish, Heart, Sparkles, Wine } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { media } from '../data/media';
 import Reveal from '../components/Reveal';
+import SmartImage from '../components/SmartImage';
 
 export default function AboutPage() {
   const { lang, t } = useLanguage();
@@ -41,7 +42,7 @@ export default function AboutPage() {
 
           <Reveal delay={0.1}>
             <div className="home-image-band" style={{ marginTop: '52px', marginBottom: 0 }}>
-              <img src={media.fishCounter} alt="Morning seafood display at Enea's" />
+              <SmartImage src={media.fishCounter} alt="Morning seafood display at Enea's" priority />
             </div>
           </Reveal>
         </div>
@@ -107,10 +108,9 @@ export default function AboutPage() {
                   height: '440px',
                 }}
               >
-                <img
+                <SmartImage
                   src={media.chefPlating}
                   alt={t.about.chefName}
-                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                 />
               </div>
             </Reveal>
@@ -227,7 +227,7 @@ export default function AboutPage() {
             {mosaic.slice(0, 3).map((m, idx) => (
               <Reveal key={m.label} delay={0.07 * idx}>
                 <Link to="/gallery" className="home-gallery-card" style={{ height: '320px' }}>
-                  <img src={m.image} alt={m.label} />
+                  <SmartImage src={m.image} alt={m.label} />
                   <div className="home-gallery-shade" />
                   <div className="home-gallery-caption">
                     <span className="sage-dot" />

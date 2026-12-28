@@ -4,6 +4,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { BUSINESS_INFO } from '../data/translations';
 import { media } from '../data/media';
 import Reveal from '../components/Reveal';
+import SmartImage from '../components/SmartImage';
 
 const TIME_SLOTS = ['12:30', '14:00', '18:30', '19:30', '20:30', '21:15'];
 
@@ -98,10 +99,9 @@ export default function ReservationPage({ onNotify }) {
                 marginTop: '8px',
               }}
             >
-              <img
+              <SmartImage
                 src={media.diningRoom}
                 alt="Evening table at Enea's Fish & Wine"
-                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
               />
             </div>
           </Reveal>

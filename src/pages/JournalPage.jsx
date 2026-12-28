@@ -4,6 +4,7 @@ import { CheckCircle2, ArrowRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { journalArticles } from '../data/journalData';
 import Reveal from '../components/Reveal';
+import SmartImage from '../components/SmartImage';
 
 export default function JournalPage() {
   const { lang, t } = useLanguage();
@@ -51,10 +52,10 @@ export default function JournalPage() {
               }}
             >
               <div style={{ minHeight: '320px', borderRadius: '18px', overflow: 'hidden' }}>
-                <img
+                <SmartImage
                   src={featured.image}
                   alt={lang === 'sq' ? featured.titleSq : featured.titleEn}
-                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                  priority
                 />
               </div>
 
@@ -103,7 +104,7 @@ export default function JournalPage() {
               <Reveal key={article.slug} delay={0.07 * idx}>
                 <Link to={`/journal/${article.slug}`} className="card-surface home-article-card" style={{ height: '100%' }}>
                   <div className="home-article-thumb">
-                    <img
+                    <SmartImage
                       src={article.image}
                       alt={lang === 'sq' ? article.titleSq : article.titleEn}
                     />

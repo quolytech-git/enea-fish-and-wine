@@ -3,6 +3,7 @@ import { ArrowLeft } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { journalArticles } from '../data/journalData';
 import Reveal from '../components/Reveal';
+import SmartImage from '../components/SmartImage';
 
 export default function JournalArticlePage() {
   const { slug } = useParams();
@@ -73,10 +74,10 @@ export default function JournalArticlePage() {
                 border: '1px solid var(--border-subtle)',
               }}
             >
-              <img
+              <SmartImage
                 src={article.image}
                 alt={lang === 'sq' ? article.titleSq : article.titleEn}
-                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                priority
               />
             </div>
           </Reveal>
@@ -116,7 +117,7 @@ export default function JournalArticlePage() {
             {related.map((item) => (
               <Link key={item.slug} to={`/journal/${item.slug}`} className="card-surface home-article-card">
                 <div className="home-article-thumb">
-                  <img
+                  <SmartImage
                     src={item.image}
                     alt={lang === 'sq' ? item.titleSq : item.titleEn}
                   />

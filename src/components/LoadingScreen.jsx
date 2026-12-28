@@ -1,39 +1,82 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useLanguage } from '../context/LanguageContext';
+import { criticalHomeImages } from '../data/media';
 
 export default function LoadingScreen({ onComplete }) {
   const { t } = useLanguage();
   const [progress, setProgress] = useState(0);
   const [visible, setVisible] = useState(true);
+  const onCompleteRef = useRef(onComplete);
+  onCompleteRef.current = onComplete;
 
   useEffect(() => {
-    const duration = 1450;
+    let cancelled = false;
+    let imagesReady = false;
+    let finished = false;
+
+    const preloadPromise = Promise.all(
+      criticalHomeImages.map(
+        (src) =>
+          new Promise((resolve) => {
+            const img = new Image();
+            img.src = src;
+            const done = () => resolve();
+            img.onload = () => {
+              if (typeof img.decode === 'function') {
+                img.decode().then(done).catch(done);
+              } else {
+                done();
+              }
+            };
+            img.onerror = done;
+          })
+      )
+    );
+
+    const maxWait = new Promise((resolve) => setTimeout(resolve, 2600));
+    Promise.race([preloadPromise, maxWait]).then(() => {
+      imagesReady = true;
+    });
+
+    const minDuration = 1150;
     const stepMs = 30;
     let elapsed = 0;
 
+    const finish = () => {
+      if (finished || cancelled) return;
+      finished = true;
+      setProgress(100);
+      setTimeout(() => {
+        if (cancelled) return;
+        setVisible(false);
+        setTimeout(() => {
+          onCompleteRef.current?.();
+        }, 760);
+      }, 150);
+    };
+
     const timer = setInterval(() => {
       elapsed += stepMs;
-      const pct = Math.min(100, Math.round((elapsed / duration) * 100));
-      setProgress(pct);
-      if (pct >= 100) {
+      const basePct = Math.min(92, Math.round((elapsed / minDuration) * 92));
+      setProgress((prev) => Math.max(prev, basePct));
+
+      if (elapsed >= minDuration && (imagesReady || elapsed >= 2600)) {
         clearInterval(timer);
-        setTimeout(() => {
-          setVisible(false);
-          setTimeout(() => {
-            onComplete?.();
-          }, 820);
-        }, 180);
+        finish();
       }
     }, stepMs);
 
-    return () => clearInterval(timer);
+    return () => {
+      cancelled = true;
+      clearInterval(timer);
+    };
   }, []);
 
   const handleSkip = () => {
     setProgress(100);
     setVisible(false);
-    setTimeout(() => onComplete?.(), 500);
+    setTimeout(() => onCompleteRef.current?.(), 500);
   };
 
   return (

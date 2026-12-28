@@ -6,6 +6,7 @@ import { media } from '../data/media';
 import { menuItems } from '../data/menuData';
 import Reveal from '../components/Reveal';
 import DishModal from '../components/DishModal';
+import SmartImage from '../components/SmartImage';
 
 const CATEGORY_ORDER = ['market', 'starters', 'pasta', 'grill', 'wine', 'desserts'];
 
@@ -261,10 +262,9 @@ export default function MenuPage({ onOpenReview }) {
                               border: '1px solid var(--border-subtle)',
                             }}
                           >
-                            <img
+                            <SmartImage
                               src={item.image}
                               alt={lang === 'sq' ? item.nameSq : item.nameEn}
-                              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                             />
                           </div>
 
@@ -343,7 +343,7 @@ export default function MenuPage({ onOpenReview }) {
       <section className="section-cta-wrap">
         <Reveal>
           <div className="home-feature-panel" style={{ padding: '100px 32px' }}>
-            <img src={media.heroTable} alt="Book a seafood table" className="home-feature-panel-bg" />
+            <img src={media.heroTable} alt="Book a seafood table" className="home-feature-panel-bg" loading="lazy" decoding="async" />
             <div className="home-feature-panel-overlay" />
             <div style={{ position: 'relative', zIndex: 2, maxWidth: '640px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '18px' }}>
               <div className="eyebrow eyebrow--accent">{t.menu.ctaEyebrow}</div>

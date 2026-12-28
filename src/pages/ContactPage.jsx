@@ -320,6 +320,8 @@ export default function ContactPage({ onOpenReview, onNotify }) {
                   src={media.winePour}
                   alt="Leave a Google review for Enea's Fish & Wine"
                   className="home-feature-panel-bg"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <div className="home-feature-panel-overlay" />
                 <div style={{ position: 'relative', zIndex: 2, display: 'flex', flexDirection: 'column', gap: '12px' }}>

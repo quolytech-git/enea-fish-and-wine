@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Wine, Sparkles, X, Calendar } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import SmartImage from './SmartImage';
 
 export default function DishModal({ dish, onClose }) {
   const { lang, t } = useLanguage();
@@ -82,10 +83,10 @@ export default function DishModal({ dish, onClose }) {
             </button>
 
             <div style={{ position: 'relative', height: '260px', overflow: 'hidden' }}>
-              <img
+              <SmartImage
                 src={dish.image}
                 alt={lang === 'sq' ? dish.nameSq : dish.nameEn}
-                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                priority
               />
               <div
                 style={{

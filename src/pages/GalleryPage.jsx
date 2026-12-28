@@ -4,6 +4,7 @@ import { ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { galleryItems } from '../data/galleryData';
 import Reveal from '../components/Reveal';
+import SmartImage from '../components/SmartImage';
 
 export default function GalleryPage() {
   const { lang, t } = useLanguage();
@@ -95,7 +96,7 @@ export default function GalleryPage() {
                   className="home-gallery-card"
                   style={{ cursor: 'pointer', height: idx % 4 === 0 ? '420px' : '360px' }}
                 >
-                  <img
+                  <SmartImage
                     src={item.image}
                     alt={lang === 'sq' ? item.titleSq : item.titleEn}
                   />
