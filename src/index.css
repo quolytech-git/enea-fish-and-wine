@@ -520,8 +520,17 @@ textarea {
 }
 
 /* ==========================================================================
-   Ambient Marquee Animation
+   Ambient Marquee & Image Shimmer Animations
    ========================================================================== */
+@keyframes shimmerPulse {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
 @keyframes marqueeScroll {
   0% {
     transform: translateX(0);
